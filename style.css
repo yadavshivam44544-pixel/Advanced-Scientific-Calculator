@@ -1,0 +1,229 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #e8eef7;
+    color: #172033;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.app {
+    max-width: 1000px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+.theme-btn {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 9px;
+    background: #263b59;
+    color: white;
+    cursor: pointer;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.calculator,
+.history {
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.display-box {
+    background: #edf2f8;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    text-align: right;
+    overflow: hidden;
+}
+
+#expression {
+    min-height: 22px;
+    color: #64748b;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#display {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    text-align: right;
+    font-size: 32px;
+    color: #172033;
+    margin-top: 8px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+}
+
+.buttons button {
+    min-width: 0;
+    height: 53px;
+    border: none;
+    border-radius: 9px;
+    background: #e8eef7;
+    color: #172033;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.buttons button:hover {
+    filter: brightness(0.93);
+    transform: translateY(-2px);
+}
+
+.buttons .danger {
+    background: #ef4444;
+    color: white;
+}
+
+.buttons .equal {
+    background: #16a34a;
+    color: white;
+    font-size: 23px;
+}
+
+.buttons .zero {
+    grid-column: span 2;
+}
+
+.buttons .clear-history {
+    grid-column: span 3;
+    background: #64748b;
+    color: white;
+    font-size: 14px;
+}
+
+.history h2 {
+    margin-bottom: 16px;
+    font-size: 21px;
+}
+
+#historyList {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#historyList li {
+    padding: 12px 8px;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-wrap: anywhere;
+}
+
+#historyList .empty {
+    color: #64748b;
+    border: none;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+}
+
+/* Dark Mode */
+
+body.dark {
+    background: #101827;
+    color: white;
+}
+
+body.dark .calculator,
+body.dark .history {
+    background: #1e293b;
+}
+
+body.dark .display-box {
+    background: #334155;
+}
+
+body.dark #display {
+    color: white;
+}
+
+body.dark .buttons button {
+    background: #334155;
+    color: white;
+}
+
+body.dark .buttons .danger {
+    background: #dc2626;
+}
+
+body.dark .buttons .equal {
+    background: #15803d;
+}
+
+body.dark .buttons .clear-history {
+    background: #475569;
+}
+
+body.dark #historyList li {
+    border-color: #475569;
+}
+
+body.dark footer {
+    color: #cbd5e1;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .calculator,
+    .history {
+        padding: 15px;
+    }
+
+    .buttons {
+        gap: 7px;
+    }
+
+    .buttons button {
+        height: 48px;
+        font-size: 15px;
+    }
+}
